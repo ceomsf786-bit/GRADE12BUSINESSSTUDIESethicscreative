@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Business Studies P2 MCQ Quiz</title>
+<style>
+:root{--bg:#f5f7fb;--card:#fff;--ink:#14213d;--muted:#5c677d;--blue:#1d4ed8;--green:#0f8a4b;--red:#b42318;--line:#d7deea;}
+*{box-sizing:border-box} body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+header{background:linear-gradient(135deg,#111827,#1d4ed8);color:#fff;padding:24px 14px;text-align:center}
+header h1{margin:0 0 8px;font-size:clamp(1.45rem,4vw,2.25rem)} header p{margin:0;opacity:.94}
+main{max-width:1100px;margin:auto;padding:18px}
+.panel,.card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 4px 16px rgba(15,23,42,.08)}
+.panel{padding:18px;margin-bottom:18px} .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+label{font-weight:700;display:block;margin-bottom:6px} input,textarea,button{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px;font-size:1rem;font-family:inherit}
+button{border:0;background:var(--blue);color:#fff;font-weight:700;cursor:pointer} button:hover{filter:brightness(.96)} .secondary{background:#334155} .green{background:var(--green)} .redbtn{background:#9f1239}
+.notice{border-left:5px solid var(--blue);background:#eff6ff;padding:10px 12px;border-radius:10px;margin-top:12px}
+.actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:12px}
+.card{padding:15px;margin:14px 0} .top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin-bottom:8px}
+.badge{background:#e0e7ff;color:#1e3a8a;font-size:.82rem;font-weight:700;border-radius:999px;padding:4px 10px;white-space:nowrap}
+.q{font-weight:700} .options{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px;margin-top:10px}
+.opt{display:flex;gap:8px;align-items:flex-start;padding:10px;border:1px solid var(--line);border-radius:10px;background:#f8fafc;cursor:pointer}
+.opt input{width:auto;margin-top:2px} .fb{font-weight:700;margin-top:8px;min-height:22px} .ok{color:var(--green)} .bad{color:var(--red)} .muted{color:var(--muted);font-size:.94rem}
+.hidden{display:none} .scorebox{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:10px 0}
+.stat{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center} .stat strong{display:block;font-size:1.6rem;color:var(--blue)}
+footer{padding:24px;text-align:center;color:var(--muted)}
+@media(max-width:600px){.top{flex-direction:column} .options{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<h1>Business Studies P2 MCQ Quiz</h1>
+<p>Ethics & Professionalism + Creative Thinking & Problem Solving | 50 questions | 6 options each</p>
+</header>
+<main>
+<section class="panel">
+<h2>Student details</h2>
+<div class="grid">
+<div><label for="studentName">Student name</label><input id="studentName" placeholder="Type full name"></div>
+<div><label for="className">Class / Grade</label><input id="className" placeholder="e.g. Grade 12"></div>
+<div><label for="teacherEmail">Teacher email</label><input id="teacherEmail" type="email" placeholder="teacher@example.com"></div>
+</div>
+<div class="notice"><strong>Instructions:</strong> Choose one answer for each question. The answer positions are mixed so there is no visible pattern. Click <strong>Mark Quiz</strong>, then download or send your result.</div>
+<div class="actions">
+<button onclick="markQuiz()">Mark Quiz</button>
+<button class="secondary" onclick="clearQuiz()">Reset</button>
+<button class="redbtn" onclick="showUnanswered()">Show unanswered</button>
+</div>
+</section>
+<section id="quiz"></section>
+<section id="results" class="panel hidden">
+<h2>Results</h2>
+<div class="scorebox">
+<div class="stat"><strong id="scoreText">0/50</strong>Total score</div>
+<div class="stat"><strong id="percentText">0%</strong>Percentage</div>
+<div class="stat"><strong id="ethicsText">0/25</strong>Ethics</div>
+<div class="stat"><strong id="creativeText">0/25</strong>Creative thinking</div>
+</div>
+<div class="actions">
+<button class="green" onclick="downloadTxt()">Download TXT result</button>
+<button class="secondary" onclick="downloadCsv()">Download CSV result</button>
+<button onclick="sendEmail()">Send to teacher</button>
+</div>
+<p class="muted">The email button opens your email app. Download the file too and attach it if needed.</p>
+<textarea id="summary" rows="10" readonly></textarea>
+</section>
+</main>
+<footer>Grade 12 Business Studies Paper 2 revision app</footer>
+<script>
+const questions = [{"topic": "Ethics & Professionalism", "question": "Ethical behaviour means acting in ways consistent with what society and individuals consider ____.", "options": ["Work pressure", "Creative thinking", "Good values", "Public relations", "Business profit", "Team conflict"], "answer": 2, "correct": "Good values"}, {"topic": "Ethics & Professionalism", "question": "Professional behaviour leaves a good ____ on people you do business with.", "options": ["Debt", "Advertisement", "Penalty", "Questionnaire", "Loss", "Impression"], "answer": 5, "correct": "Impression"}, {"topic": "Ethics & Professionalism", "question": "Which is an ethical business practice?", "options": ["Using fair advertising", "Inflating rural prices", "Polluting the environment", "Submitting false returns", "Using bribery", "Using false labels"], "answer": 0, "correct": "Using fair advertising"}, {"topic": "Ethics & Professionalism", "question": "Which is an unethical business practice?", "options": ["Paying fair wages", "Operating within the law", "Keeping information confidential", "Tax evasion", "Protecting the environment", "Using fair advertising"], "answer": 3, "correct": "Tax evasion"}, {"topic": "Ethics & Professionalism", "question": "Which is a professional business practice?", "options": ["Abusing work time", "Overstating hours worked", "Discussing clients’ information", "Using polite language", "Giving special favours", "Using rude language"], "answer": 3, "correct": "Using polite language"}, {"topic": "Ethics & Professionalism", "question": "Which is an unprofessional business practice?", "options": ["Open business deals", "Protecting communities", "Abuse of work time", "Paying fair wages", "Respecting dignity", "Fair advertising"], "answer": 2, "correct": "Abuse of work time"}, {"topic": "Ethics & Professionalism", "question": "Ethical behaviour refers to what is right, wrong and acceptable in ____.", "options": ["Shareholding", "Production", "Insurance", "Profit", "Technology", "Society"], "answer": 5, "correct": "Society"}, {"topic": "Ethics & Professionalism", "question": "Professional behaviour focuses on upholding the reputation of a business or ____.", "options": ["Penalty", "Questionnaire", "Warehouse", "Profession", "Advertisement", "Tax form"], "answer": 3, "correct": "Profession"}, {"topic": "Ethics & Professionalism", "question": "Which King Code principle means decisions and actions must be clear to stakeholders?", "options": ["Taxation", "Accountability", "Transparency", "Responsibility", "Harassment", "Brainstorming"], "answer": 2, "correct": "Transparency"}, {"topic": "Ethics & Professionalism", "question": "Which King Code principle requires businesses to answer for decisions/actions?", "options": ["Abuse of work time", "Accountability", "Force-field analysis", "Unfair advertising", "Transparency", "Lateral thinking"], "answer": 1, "correct": "Accountability"}, {"topic": "Ethics & Professionalism", "question": "Which King Code principle is shown when a business protects communities and the environment?", "options": ["Tax evasion", "Accountability", "Professionalism", "Responsibility", "Decision-making", "Transparency"], "answer": 3, "correct": "Responsibility"}, {"topic": "Ethics & Professionalism", "question": "Hiding important information in fine print is ____ advertising.", "options": ["Responsible", "Unfair", "Transparent", "Anonymous", "Professional", "Fair"], "answer": 1, "correct": "Unfair"}, {"topic": "Ethics & Professionalism", "question": "Selling second-hand goods as new goods is ____ advertising.", "options": ["Responsible", "Professional", "Ethical", "Transparent", "Accountable", "Unfair"], "answer": 5, "correct": "Unfair"}, {"topic": "Ethics & Professionalism", "question": "Charging higher prices for inferior goods in rural areas is ____ pricing.", "options": ["Transparent", "Unethical", "Professional", "Creative", "Fair", "Anonymous"], "answer": 1, "correct": "Unethical"}, {"topic": "Ethics & Professionalism", "question": "Not declaring all income to SARS is tax ____.", "options": ["Planning", "Protection", "Investment", "Evasion", "Communication", "Discounting"], "answer": 3, "correct": "Evasion"}, {"topic": "Ethics & Professionalism", "question": "Submitting fraudulent returns to SARS may result in heavy ____.", "options": ["Promotions", "Rewards", "Ideas", "Dividends", "Questionnaires", "Fines"], "answer": 5, "correct": "Fines"}, {"topic": "Ethics & Professionalism", "question": "A manager promising promotion for a relationship is sexual ____.", "options": ["Brainstorming", "Creativity", "Harassment", "Accountability", "Transparency", "Advertising"], "answer": 2, "correct": "Harassment"}, {"topic": "Ethics & Professionalism", "question": "Downloading movies using business resources is unauthorised use of workplace funds and ____.", "options": ["Taxes", "Ideas", "Audits", "Values", "Policies", "Resources"], "answer": 5, "correct": "Resources"}, {"topic": "Ethics & Professionalism", "question": "Making personal calls during work hours is abuse of work ____.", "options": ["Ideas", "Reports", "Tax", "Capital", "Time", "Shares"], "answer": 4, "correct": "Time"}, {"topic": "Ethics & Professionalism", "question": "Which action helps deal with unfair advertising?", "options": ["Use false labels", "Exaggerate product merits", "Criticise competitors falsely", "Hide information in fine print", "Keep advertising fair", "Sell used goods as new"], "answer": 4, "correct": "Keep advertising fair"}, {"topic": "Ethics & Professionalism", "question": "Which action helps deal with tax evasion?", "options": ["Avoid audits", "Use incorrect returns", "Charge customers secretly", "Submit tax returns on time", "Hide income from SARS", "Falsify financial statements"], "answer": 3, "correct": "Submit tax returns on time"}, {"topic": "Ethics & Professionalism", "question": "Which action helps deal with sexual harassment?", "options": ["Ignore the complaint", "Implement complaints procedures", "Avoid investigations", "Blame the victim", "Discourage reporting", "Protect the offender"], "answer": 1, "correct": "Implement complaints procedures"}, {"topic": "Ethics & Professionalism", "question": "Which action helps prevent unauthorised use of workplace funds and resources?", "options": ["Give all employees access to funds", "Hide business assets", "Ignore risk areas", "Avoid record keeping", "Remove fraud controls", "Conduct regular audits"], "answer": 5, "correct": "Conduct regular audits"}, {"topic": "Ethics & Professionalism", "question": "Which action helps deal with abuse of work time?", "options": ["Reward personal calls", "Stop employee training", "Monitor task completion", "Remove the code of conduct", "Allow unlimited lunch breaks", "Ignore poor time use"], "answer": 2, "correct": "Monitor task completion"}, {"topic": "Ethics & Professionalism", "question": "Professional, responsible, ethical and effective practice includes treating employees with respect and ____.", "options": ["Force", "Risk", "Debt", "Silence", "Fines", "Dignity"], "answer": 5, "correct": "Dignity"}, {"topic": "Creative Thinking & Problem Solving", "question": "Creative thinking is also known as ____ thinking.", "options": ["Autocratic", "Compulsory", "Rural", "Financial", "Tax", "Lateral"], "answer": 5, "correct": "Lateral"}, {"topic": "Creative Thinking & Problem Solving", "question": "Creative thinking means looking at challenges from a fresh or open ____.", "options": ["Penalty", "Invoice", "Dividend", "Perspective", "Wage", "Tax return"], "answer": 3, "correct": "Perspective"}, {"topic": "Creative Thinking & Problem Solving", "question": "Decision-making is often done by one person, such as a manager or ____.", "options": ["Expert panel", "Competitor", "Shareholder only", "Auditor", "Consumer", "Owner"], "answer": 5, "correct": "Owner"}, {"topic": "Creative Thinking & Problem Solving", "question": "Problem solving may be done by a group, team or ____.", "options": ["Wage", "Individual", "Fine print", "SARS", "Dividend", "Advertisement"], "answer": 1, "correct": "Individual"}, {"topic": "Creative Thinking & Problem Solving", "question": "Which is the first step in the problem-solving process?", "options": ["Evaluate implementation", "Implement action plan", "Choose the best solution", "Evaluate strategies", "Identify the problem", "Develop action plan"], "answer": 4, "correct": "Identify the problem"}, {"topic": "Creative Thinking & Problem Solving", "question": "After identifying the problem, the next step is to ____ the problem.", "options": ["Audit", "Advertise", "Define", "Ignore", "Punish", "Tax"], "answer": 2, "correct": "Define"}, {"topic": "Creative Thinking & Problem Solving", "question": "Which step comes after identifying possible solutions?", "options": ["Evaluate strategies", "Define the problem", "Implement action plan", "Avoid discussion", "Hide the solution", "Identify the problem"], "answer": 0, "correct": "Evaluate strategies"}, {"topic": "Creative Thinking & Problem Solving", "question": "After choosing the best solution, the business should develop an action ____.", "options": ["Fine", "Plan", "Dividend", "Advert", "Tax", "Label"], "answer": 1, "correct": "Plan"}, {"topic": "Creative Thinking & Problem Solving", "question": "The final problem-solving step is to evaluate the ____.", "options": ["Implementation", "Fine print", "Advertisement", "Harassment", "Dividend", "Tax return"], "answer": 0, "correct": "Implementation"}, {"topic": "Creative Thinking & Problem Solving", "question": "One benefit of creative thinking is that businesses gain a competitive ____.", "options": ["Penalty", "Fine", "Debt", "Edge", "Tax", "Questionnaire"], "answer": 3, "correct": "Edge"}, {"topic": "Creative Thinking & Problem Solving", "question": "Creative thinking can help solve ____ problems.", "options": ["Personal only", "Difficult", "Illegal", "Hidden", "Unfair", "Rural"], "answer": 1, "correct": "Difficult"}, {"topic": "Creative Thinking & Problem Solving", "question": "Creative thinking can make employees more motivated and ____.", "options": ["Unfair", "Penalised", "Productive", "Hidden", "Anonymous only", "Taxed"], "answer": 2, "correct": "Productive"}, {"topic": "Creative Thinking & Problem Solving", "question": "The Delphi technique uses a panel of selected ____.", "options": ["Experts", "Customers", "Children", "Competitors", "Shareholders only", "Advertisers"], "answer": 0, "correct": "Experts"}, {"topic": "Creative Thinking & Problem Solving", "question": "In the Delphi technique, experts answer a ____.", "options": ["Tax invoice", "Questionnaire", "Poster", "Label", "Fine", "Dividend"], "answer": 1, "correct": "Questionnaire"}, {"topic": "Creative Thinking & Problem Solving", "question": "In the Delphi technique, experts answer independently and ____.", "options": ["Randomly only", "Verbally only", "Aggressively", "Anonymously", "Illegally", "Publicly"], "answer": 3, "correct": "Anonymously"}, {"topic": "Creative Thinking & Problem Solving", "question": "One disadvantage of the Delphi technique is that it can be ____ consuming.", "options": ["Tax", "Label", "Rural", "Profit", "Time", "Fine"], "answer": 4, "correct": "Time"}, {"topic": "Creative Thinking & Problem Solving", "question": "Force-field analysis considers supporting and opposing ____.", "options": ["Auditors", "Taxes", "Labels", "Advertisements", "Forces", "Wages"], "answer": 4, "correct": "Forces"}, {"topic": "Creative Thinking & Problem Solving", "question": "Force-field analysis compares the pros and ____.", "options": ["Taxes", "Dividends", "Cons", "Fines", "Audits", "Labels"], "answer": 2, "correct": "Cons"}, {"topic": "Creative Thinking & Problem Solving", "question": "In force-field analysis, scores are allocated using a numerical ____.", "options": ["Advertisement", "Dividend", "Scale", "Policy", "Label", "Invoice"], "answer": 2, "correct": "Scale"}, {"topic": "Creative Thinking & Problem Solving", "question": "Brainstorming is used to generate many creative ____.", "options": ["Taxes", "Ideas", "Fines", "Labels", "Dividends", "Audits"], "answer": 1, "correct": "Ideas"}, {"topic": "Creative Thinking & Problem Solving", "question": "During brainstorming, members should not judge or ____ ideas.", "options": ["Record", "Contribute", "Criticise", "Suggest", "Share", "Encourage"], "answer": 2, "correct": "Criticise"}, {"topic": "Creative Thinking & Problem Solving", "question": "One disadvantage of brainstorming is that some members may ____ discussions.", "options": ["Tax", "Advertise", "Audit", "Dominate", "Label", "Invest"], "answer": 3, "correct": "Dominate"}, {"topic": "Creative Thinking & Problem Solving", "question": "The nominal group technique allows members to think in ____ before contributing.", "options": ["Public", "Debt", "Silence", "Conflict", "Profit", "Tax"], "answer": 2, "correct": "Silence"}, {"topic": "Creative Thinking & Problem Solving", "question": "In the nominal group technique, ideas are often voted on ____.", "options": ["Aggressively", "Openly always", "Illegally", "Anonymously", "Randomly only", "By customers"], "answer": 3, "correct": "Anonymously"}, {"topic": "Creative Thinking & Problem Solving", "question": "To stimulate creative thinking, businesses should encourage employees to offer new ____.", "options": ["Returns", "Debts", "Labels", "Fines", "Taxes", "Ideas"], "answer": 5, "correct": "Ideas"}];
+const letters = ["A","B","C","D","E","F"];
+
+function render(){
+ const quiz = document.getElementById("quiz");
+ quiz.innerHTML = "";
+ questions.forEach((item,i)=>{
+  const card = document.createElement("div");
+  card.className = "card";
+  const opts = item.options.map((o,j)=>`
+    <label class="opt">
+      <input type="radio" name="q${i}" value="${j}">
+      <span><strong>${letters[j]}.</strong> ${o}</span>
+    </label>`).join("");
+  card.innerHTML = `
+    <div class="top"><div class="q">${i+1}. ${item.question}</div><span class="badge">${item.topic}</span></div>
+    <div class="options">${opts}</div>
+    <div class="fb" id="fb-${i}"></div>`;
+  quiz.appendChild(card);
+ });
+}
+
+function selected(i){
+ const el = document.querySelector(`input[name="q${i}"]:checked`);
+ return el ? Number(el.value) : null;
+}
+
+function markOne(i){
+ const s = selected(i), item = questions[i], fb = document.getElementById(`fb-${i}`);
+ if(s === null){ fb.className = "fb bad"; fb.textContent = "Not answered"; return false; }
+ if(s === item.answer){ fb.className = "fb ok"; fb.textContent = "✓ Correct"; return true; }
+ fb.className = "fb bad"; fb.textContent = `✗ Incorrect. Correct answer: ${letters[item.answer]}. ${item.correct}`;
+ return false;
+}
+
+function scoreData(){
+ let total=0, ethics=0, creative=0, unanswered=0;
+ questions.forEach((q,i)=>{
+   const s = selected(i);
+   if(s === null) unanswered++;
+   if(s === q.answer){ total++; if(q.topic.startsWith("Ethics")) ethics++; else creative++; }
+ });
+ return {total, ethics, creative, unanswered, percent: Math.round(total/questions.length*100)};
+}
+
+function markQuiz(){
+ questions.forEach((_,i)=>markOne(i));
+ const s = scoreData();
+ document.getElementById("scoreText").textContent = `${s.total}/${questions.length}`;
+ document.getElementById("percentText").textContent = `${s.percent}%`;
+ document.getElementById("ethicsText").textContent = `${s.ethics}/25`;
+ document.getElementById("creativeText").textContent = `${s.creative}/25`;
+ document.getElementById("summary").value = buildSummary();
+ document.getElementById("results").classList.remove("hidden");
+ document.getElementById("results").scrollIntoView({behavior:"smooth"});
+}
+
+function buildSummary(){
+ const s = scoreData();
+ const name = document.getElementById("studentName").value || "Student";
+ const klass = document.getElementById("className").value || "Grade 12";
+ const lines = [
+  "Business Studies P2 MCQ Quiz Result",
+  "====================================",
+  `Student: ${name}`,
+  `Class: ${klass}`,
+  `Date: ${new Date().toLocaleString()}`,
+  "",
+  `Total Score: ${s.total}/${questions.length} (${s.percent}%)`,
+  `Ethics & Professionalism: ${s.ethics}/25`,
+  `Creative Thinking & Problem Solving: ${s.creative}/25`,
+  `Unanswered: ${s.unanswered}`,
+  "",
+  "Detailed answers:"
+ ];
+ questions.forEach((q,i)=>{
+   const sel = selected(i);
+   const student = sel === null ? "[blank]" : `${letters[sel]}. ${q.options[sel]}`;
+   const result = sel === q.answer ? "Correct" : "Incorrect";
+   lines.push(`${i+1}. [${q.topic}] ${result} | Student: ${student} | Correct: ${letters[q.answer]}. ${q.correct}`);
+ });
+ return lines.join("\n");
+}
+
+function downloadFile(name, content, type){
+ const blob = new Blob([content], {type});
+ const url = URL.createObjectURL(blob);
+ const a = document.createElement("a");
+ a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+ URL.revokeObjectURL(url);
+}
+
+function safeName(){
+ return (document.getElementById("studentName").value || "student").replace(/[^a-z0-9]/gi,"_");
+}
+
+function downloadTxt(){ downloadFile(`${safeName()}_business_studies_mcq_result.txt`, buildSummary(), "text/plain"); }
+
+function downloadCsv(){
+ const rows = [["Number","Topic","Question","Student Answer","Correct Answer","Result"]];
+ questions.forEach((q,i)=>{
+   const sel = selected(i);
+   rows.push([i+1,q.topic,q.question,sel===null?"":q.options[sel],q.correct,sel===q.answer?"Correct":"Incorrect"]);
+ });
+ const csv = rows.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(",")).join("\n");
+ downloadFile(`${safeName()}_business_studies_mcq_result.csv`, csv, "text/csv");
+}
+
+function sendEmail(){
+ const email = document.getElementById("teacherEmail").value.trim();
+ if(!email){ alert("Please enter the teacher email address first."); return; }
+ window.location.href = `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent("Business Studies P2 MCQ Quiz Result")}&body=${encodeURIComponent(buildSummary())}`;
+}
+
+function clearQuiz(){
+ if(!confirm("Clear all answers?")) return;
+ questions.forEach((_,i)=>{
+   document.querySelectorAll(`input[name="q${i}"]`).forEach(x=>x.checked=false);
+   const fb = document.getElementById(`fb-${i}`); fb.textContent=""; fb.className="fb";
+ });
+ document.getElementById("results").classList.add("hidden");
+}
+
+function showUnanswered(){
+ const first = questions.findIndex((_,i)=>selected(i)===null);
+ if(first === -1){ alert("All questions are answered."); return; }
+ document.querySelectorAll(".card")[first].scrollIntoView({behavior:"smooth",block:"center"});
+ document.getElementById(`fb-${first}`).className="fb bad";
+ document.getElementById(`fb-${first}`).textContent="Please answer this question.";
+}
+render();
+</script>
+</body>
+</html>
